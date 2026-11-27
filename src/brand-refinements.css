@@ -23,7 +23,6 @@
 .header nav { gap: 28px; }
 .header .button-header { white-space: nowrap; }
 .hero-condition { font-size: 15px; line-height: 1.75; max-width: 470px; }
-.signup-note { font-size: 14px; }
 .product-price > span { font-size: 15px; }
 .hero-product figcaption { font-size: 14px; }
 .fit-section { background: var(--paper); color: var(--ink); border-top: 1px solid var(--line); }

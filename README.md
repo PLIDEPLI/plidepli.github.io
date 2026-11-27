@@ -1,6 +1,6 @@
 # PLIDEPLI 品牌网站
 
-面向美国用户的 Kickstarter 预热网站。React + TypeScript + Vite，五个独立页面静态部署到 GitHub Pages，字体自托管。
+面向美国用户的 Kickstarter 众筹落地页。React + TypeScript + Vite，五个独立页面静态部署到 GitHub Pages，字体自托管。
 
 页面地址：`/` 首页、`/product/` 产品详情、`/stories/` 完整故事、`/installation/` 安装图解、`/fcc/` FCC 资料和规格。Vite 会为每个地址生成真实的 HTML 文件，支持直接打开、刷新和独立分享。
 
@@ -23,7 +23,7 @@ npm run preview
 
 | 文件 | 用途 |
 | --- | --- |
-| `src/App.tsx` | 首页、表单、安装示意图、FAQ 和隐私说明 |
+| `src/App.tsx` | 首页、共用众筹入口、安装示意图和隐私说明 |
 | `src/index.css` | 配色、字体、电脑及手机布局 |
 | `src/stories.ts` | 七章研发日志文案及原始媒体引用 |
 | `src/pages/StoriesPage.tsx` | 完整七章故事、精选图片、5 支 30 秒短片、章节目录 |
@@ -53,20 +53,19 @@ npm run preview
 | `docs/image-generation.md` | 内置绘图模型生成图片的路径、提示词和使用说明 |
 | `docs/redesign-notes.md` | 设计取舍、数据出处、后续内容与验证说明 |
 
-## 邮箱订阅与联系地址
+## 众筹链接与联系地址
+
+站内众筹按钮使用 `src/product-info.ts` 中的 `KICKSTARTER_URL`，直达 Plidépli 众筹项目。首页 `index.html` 也为关闭 JavaScript 的访客提供项目链接。
 
 在 `.env` 设置（该文件不上传）：
 
 ```dotenv
-VITE_FORMSPREE_ID=你的表单ID
 VITE_CONTACT_EMAIL=你的公开联系邮箱
 ```
 
-`VITE_FORMSPREE_ID` 沿用现有 Formspree 配置。表单只发送用户主动填写的邮箱和表单位置信息，不自动提交测试数据。成功、失败、重试、提交中与超时均有处理。
+`VITE_CONTACT_EMAIL` 可选，用于覆盖 FAQ 和隐私说明中的公开联系邮箱。默认使用 2026-09-24 画册提供的 `lightfolding1@gmail.com`。
 
-`VITE_CONTACT_EMAIL` 可选，用于覆盖公开联系邮箱。默认使用 2026-09-24 画册提供的 `lightfolding1@gmail.com`，显示在 FAQ、页脚和隐私说明中。
-
-上线环境在 GitHub 仓库 Settings → Secrets and variables → Actions → Variables 中配置同名变量。现有工作流已接入这两个变量。修改变量后需重新构建。
+上线环境在 GitHub 仓库 Settings → Secrets and variables → Actions → Variables 中配置同名变量。修改变量后需重新构建。
 
 ## 发布
 
@@ -76,7 +75,7 @@ VITE_CONTACT_EMAIL=你的公开联系邮箱
 
 ## 内容维护
 
-- 目标价 $295，不是已确定的销售价格；众筹上线前公布最终价格、配件、交付和售后条款。
+- 站内早鸟价为 $295。价格、套装、发货和售后条款以 Kickstarter 项目页为准。
 - 首屏强调室内天线内置；室外天线及连接线仍然需要安装。
 - 以固定住宅、小屋场景为主，不宣传行驶中使用。
 - 实测增益按完整 FCC 报告第 18 页标明为 61.27–64.69 dB，不将天线增益相加后称为 FCC 实测系统增益。

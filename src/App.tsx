@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from './components/Icon'
 import HashNavigation from './components/HashNavigation'
 import HomeBench from './HomeBench'
@@ -9,49 +9,12 @@ import InstallationPage from './pages/InstallationPage'
 import FccPage from './pages/FccPage'
 import { ProductTeaser, ModesSection, LifestyleSection } from './HomeSections'
 
-import { CAMPAIGN_PRICE, CONTACT_EMAIL, EARLY_BIRD_SAVING, LATER_PRICE } from './product-info'
+import { CAMPAIGN_PRICE, CONTACT_EMAIL, EARLY_BIRD_SAVING, KICKSTARTER_URL, LATER_PRICE } from './product-info'
 
 const BASE = import.meta.env.BASE_URL
-const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID as string | undefined
-
-
 
 function Wordmark() {
   return <span className="brand-logo" aria-hidden="true" style={{ maskImage: `url(${BASE}brand/plidepli-logo.png)`, WebkitMaskImage: `url(${BASE}brand/plidepli-logo.png)` }} />
-}
-
-function EmailForm({ id, onPrivacy, showPrivacyNote = true }: { id: string; onPrivacy: () => void; showPrivacyNote?: boolean }) {
-  const [email, setEmail] = useState('')
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle')
-  const request = useRef<AbortController | null>(null)
-  useEffect(() => () => request.current?.abort(), [])
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (request.current || !email.trim()) return
-    if (!FORMSPREE_ID) { setStatus('error'); return }
-    const controller = new AbortController()
-    request.current = controller
-    setStatus('submitting')
-    const timeout = window.setTimeout(() => controller.abort(), 15000)
-    try {
-      const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email: email.trim(), source: id }), signal: controller.signal,
-      })
-      setStatus(response.ok ? 'done' : 'error')
-    } catch { setStatus('error') }
-    finally { window.clearTimeout(timeout); request.current = null }
-  }
-  return <div className="signup">
-    {status === 'done' ? <div className="signup-success" role="status"><Icon name="check" /><div><strong>You’re on the list.</strong><p>We’ll email you when Plidépli launches on Kickstarter.</p></div></div> :
-      <form className="signup-form" onSubmit={submit} aria-label={`${id === 'hero' ? 'First' : 'Final'} launch notification signup`} aria-busy={status === 'submitting'}>
-        <label className="sr-only" htmlFor={`${id}-email`}>Email address</label>
-        <input id={`${id}-email`} name="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Email address" aria-describedby={status === 'error' ? `${id}-error` : undefined} />
-        <button className="button button-primary" type="submit" disabled={status === 'submitting'}>{status === 'submitting' ? 'Joining…' : 'Notify me at launch'}<Icon name="arrow" /></button>
-      </form>}
-    {status === 'error' && <p id={`${id}-error`} className="form-error" role="alert">{FORMSPREE_ID ? 'Your signup didn’t go through. Please try again.' : 'Launch notifications are temporarily unavailable. Please check back soon.'}</p>}
-    {showPrivacyNote && <p className="signup-note"><button type="button" onClick={onPrivacy}>Privacy</button></p>}
-  </div>
 }
 
 const INSTALL_STEPS = [
@@ -77,7 +40,7 @@ function Installation() {
 function PrivacyDialog({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => { const el = dialog.current; el?.showModal(); const previous = document.body.style.overflow; document.body.style.overflow = 'hidden'; return () => { el?.close(); document.body.style.overflow = previous } }, [])
-  return <dialog ref={dialog} className="privacy-dialog" onCancel={(event) => { event.preventDefault(); onClose() }} onClick={(event) => { if (event.target === event.currentTarget) onClose() }} aria-labelledby="privacy-title"><div className="privacy-content"><button type="button" className="dialog-close" onClick={onClose} aria-label="Close privacy notice">×</button><p className="eyebrow">Plidépli</p><h2 id="privacy-title">Your email, explained.</h2><p>This signup is operated by Plidépli, the brand of Light Folding Science and Technology Co., Limited, Hong Kong.</p><p>We collect the email address you enter and which signup form you used so we can notify you when our Kickstarter campaign launches. Signing up does not place an order or authorize a payment.</p><p>Submissions are processed by Formspree, our form service. It may process technical information needed to deliver the form and prevent spam. Read <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noreferrer">Formspree’s privacy policy</a>.</p><p>We use this list for the launch notification described on this page. This site does not include advertising trackers or an analytics service.</p>{CONTACT_EMAIL && <p>For questions or removal from the launch list, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>}<button type="button" className="button button-dark" onClick={onClose}>Back to Plidépli</button></div></dialog>
+  return <dialog ref={dialog} className="privacy-dialog" onCancel={(event) => { event.preventDefault(); onClose() }} onClick={(event) => { if (event.target === event.currentTarget) onClose() }} aria-labelledby="privacy-title"><div className="privacy-content"><button type="button" className="dialog-close" onClick={onClose} aria-label="Close privacy notice">×</button><p className="eyebrow">Plidépli</p><h2 id="privacy-title">Campaign privacy</h2><p>Before launch, Plidépli used Formspree to collect email addresses and signup locations for the Kickstarter launch notification. Read <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noreferrer">Formspree’s privacy policy</a>.</p><p>Campaign visits now go directly to Kickstarter.</p><p>For questions about the former launch list or to request removal, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p><button type="button" className="button button-dark" onClick={onClose}>Back to Plidépli</button></div></dialog>
 }
 
 export default function App() {
@@ -104,14 +67,14 @@ export default function App() {
         <a href={`${BASE}stories/`} aria-current={page === 'stories' ? 'page' : undefined}>Our Story</a>
         <a href={`${BASE}fcc/`} aria-current={page === 'fcc' ? 'page' : undefined} onClick={() => setMenuOpen(false)}>FCC & Specs</a>
       </nav>
-      <div className="header-actions"><a className="button button-header" href="#cta" onClick={() => setMenuOpen(false)}>Launch updates<Icon name="arrow" /></a><button className="menu-toggle" type="button" aria-controls="site-navigation" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span /><span /></button></div>
+      <div className="header-actions"><a className="button button-header" href={KICKSTARTER_URL} onClick={() => setMenuOpen(false)}>Kickstarter<Icon name="arrow" /></a><button className="menu-toggle" type="button" aria-controls="site-navigation" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span /><span /></button></div>
     </div></header>
     <main id="main">
       {page === 'product' ? <ProductPage /> : page === 'stories' ? <StoriesPage /> : page === 'installation' ? <InstallationPage /> : page === 'fcc' ? <FccPage /> : <>
       <section className="hero" id="top"><div className="container hero-grid">
-        <div className="hero-intro"><p className="launch-status"><span />Coming to Kickstarter</p><h1>Better signal.<br />Less to install.</h1><p className="hero-description">Plidépli is the cellular booster with the indoor antenna built in{'\u2060'}—made for homes and cabins.</p></div>
-        <figure className="hero-product kit-hero"><p className="kit-heading">What’s in the box.</p><div className="product-frame"><img src={`${BASE}product/kit.webp`} width="1672" height="941" alt="Plidépli kit rendering with signal booster, outdoor antenna, cable, power adapter and packaging" fetchPriority="high" /><button type="button" className="frame-privacy" onClick={() => setPrivacy(true)}>Privacy</button><button className="text-button hero-film-button" type="button" onClick={playFilm}><span className="play-icon" aria-hidden="true"><Icon name="play" /></span>Watch the product film</button></div><figcaption>Product rendering · Final contents at launch</figcaption></figure>
-        <div className="hero-action"><div className="hero-price"><span>Early-bird price</span><strong>{CAMPAIGN_PRICE}</strong><span className="price-later"><s>{LATER_PRICE}</s> later price · {EARLY_BIRD_SAVING}. (No payment today)</span></div><EmailForm id="hero" onPrivacy={() => setPrivacy(true)} showPrivacyNote={false} /><p className="hero-condition"><span><Icon name="check" />FCC certified.</span><span><Icon name="check" />Outdoor antenna included.</span><span><Icon name="check" />Supports all U.S. carriers on the North American standard five bands.</span></p></div>
+        <div className="hero-intro"><p className="launch-status"><span />Now live on Kickstarter</p><h1>Better signal.<br />Less to install.</h1><p className="hero-description">Plidépli is the cellular booster with the indoor antenna built in{'\u2060'}—made for homes and cabins.</p></div>
+        <figure className="hero-product kit-hero"><p className="kit-heading">What’s in the box.</p><div className="product-frame"><img src={`${BASE}product/kit.webp`} width="1672" height="941" alt="Plidépli kit rendering with signal booster, outdoor antenna, cable, power adapter and packaging" fetchPriority="high" /><button type="button" className="frame-privacy" onClick={() => setPrivacy(true)}>Privacy</button><button className="text-button hero-film-button" type="button" onClick={playFilm}><span className="play-icon" aria-hidden="true"><Icon name="play" /></span>Watch the product film</button></div><figcaption>Product rendering · See Kickstarter for kit details</figcaption></figure>
+        <div className="hero-action"><div className="hero-price"><span>Early-bird price</span><strong>{CAMPAIGN_PRICE}</strong><span className="price-later"><s>{LATER_PRICE}</s> later price · {EARLY_BIRD_SAVING}</span></div><a className="button button-primary" href={KICKSTARTER_URL}>Back us on Kickstarter<Icon name="arrow" /></a><p className="hero-condition"><span><Icon name="check" />FCC certified.</span><span><Icon name="check" />Outdoor antenna included.</span><span><Icon name="check" />Supports all U.S. carriers on the North American standard five bands.</span></p></div>
       </div></section>
       <ProductTeaser />
       <ModesSection />
@@ -120,7 +83,7 @@ export default function App() {
       <LifestyleSection />
       <HomeBench />
       </>}
-      <section className="final-cta" id="cta"><div className="container final-cta-grid"><div><h2>Be there on<br />launch day.</h2><p>One email when we go live on Kickstarter.</p></div><div className="final-signup"><div className="final-price"><span>Early-bird price</span><strong>{CAMPAIGN_PRICE}</strong><span className="price-later"><s>{LATER_PRICE}</s> later price · {EARLY_BIRD_SAVING}. (No payment today)</span></div><EmailForm id="footer" onPrivacy={() => setPrivacy(true)} showPrivacyNote={false} /></div></div></section>
+      <section className="final-cta" id="cta"><div className="container final-cta-grid"><div><h2>Support Plidépli<br />on Kickstarter.</h2><p>Help fund production tooling and our first production run.</p></div><div className="final-campaign"><div className="final-price"><span>Early-bird price</span><strong>{CAMPAIGN_PRICE}</strong><span className="price-later"><s>{LATER_PRICE}</s> later price · {EARLY_BIRD_SAVING}</span></div><a className="button button-primary" href={KICKSTARTER_URL}>Back us on Kickstarter<Icon name="arrow" /></a></div></div></section>
     </main>
     <footer className="footer"><div className="container"><div className="footer-bottom"><span className="footer-left"><span>© {new Date().getFullYear()} Plidépli</span><a href="mailto:sales@lightfolding.com">sales@lightfolding.com</a></span><span>Light Folding Science and Technology Co., Limited · Hong Kong</span></div></div></footer>
     {privacy && <PrivacyDialog onClose={() => setPrivacy(false)} />}

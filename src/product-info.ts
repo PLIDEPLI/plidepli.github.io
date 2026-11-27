@@ -1,4 +1,6 @@
-// Shared by the home hero, product page, launch signup and FAQ.
+export const KICKSTARTER_URL = 'https://www.kickstarter.com/projects/397412038/plidepli-boost-your-indoor-cell-signal-instantly'
+
+// Shared by the home hero, product page, campaign section and FAQ.
 // $295 is the Kickstarter early-bird price: 78% of the later $378 price (22% off).
 export const CAMPAIGN_PRICE = '$295'
 export const LATER_PRICE = '$378'

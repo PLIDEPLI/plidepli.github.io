@@ -4,8 +4,7 @@ html { scroll-padding-top: 112px; }
 .header-inner { height: 88px; gap: 28px; }
 .header nav { font-size: 16px; gap: 32px; }
 .header nav a { white-space: nowrap; }
-.button, .signup-form .button { font-size: 14px; }
-.signup-form input { font-size: 16px; }
+.button { font-size: 14px; }
 .hero-description, .product-lede, .section-heading > p,
 .film-grid > div > p:not(.eyebrow), .bench-introduction p, .split-feature > div > p:not(.eyebrow),
 .mode-information p, .fit-grid p, .preflight-grid p, .mount-summary p, .mount-sequence p,
@@ -15,8 +14,8 @@ html { scroll-padding-top: 112px; }
 .page-crosslink > .container > p { font-size: 17px; line-height: 1.85; }
 .teaser-main p, .teaser-side p, .component-grid p, .lifestyle-content > p:not(.eyebrow),
 .step-description, .campaign-note p, .measurement-note p { font-size: 16px; line-height: 1.8; }
-.small-print, .hero-condition, .signup-note, .render-note, .product-free, .product-price > span,
-.guide-status, .film-editorial-note, .fit-bottom p, .spec-sheet > p, .final-disclaimer,
+.small-print, .hero-condition, .render-note, .product-free, .product-price > span,
+.guide-status, .film-editorial-note, .fit-bottom p, .spec-sheet > p,
 .footer-bottom, .lifestyle-credit, .breadcrumb, .launch-status, .hero-price > span,
 .inside-image figcaption, .mode-visual > span, .inline-fact span, .mount-step-number,
 .split-feature > div > p.small-print { font-size: 13px; line-height: 1.7; }

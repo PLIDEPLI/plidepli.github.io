@@ -1,10 +1,7 @@
 /* Every page opens on the same cool-paper surface; navy anchors navigation and evidence. */
 .hero, .product-page-hero, .stories-hero, .installation-page-hero { background: var(--paper); color: var(--ink); }
-.hero .launch-status, .hero-description, .hero-price, .hero .signup-note, .hero-condition, .hero-product figcaption { color: var(--muted); }
+.hero .launch-status, .hero-description, .hero-price, .hero-condition, .hero-product figcaption { color: var(--muted); }
 .hero-price strong { color: var(--ink); }
-.hero .signup-form { border-color: var(--line); }
-.hero .signup-success { color: #0b6351; background: #d9f5ed; border-color: #9cd8c8; }
-.hero .form-error { color: #a43220; }
 .kit-hero::before { display: none; }
 .kit-hero .product-frame { padding: 28px 0; background: transparent; border-radius: 0; isolation: auto; overflow: visible; }
 .kit-hero .product-frame > img { mix-blend-mode: multiply; }

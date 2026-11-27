@@ -60,15 +60,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,v
 .hero-action { grid-column: 1; grid-row: 2; min-width: 0; margin-top: 27px; }
 .hero-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; font-size: 11px; color: #9db6c3; margin-bottom: 18px; }
 .hero-price strong { font-family: var(--display); font-size: 30px; font-weight: 500; letter-spacing: -.035em; color: #fff; }
-.signup-form { display: flex; padding: 5px; gap: 6px; border: 1px solid #698592; background: #fff; border-radius: 8px; }
-.signup-form input { min-width: 0; width: 100%; border: none; border-radius: 3px; color: var(--ink); background: #fff; padding: 9px 11px; font-size: 13px; }
-.signup-form input::placeholder { color: #6a7b85; } .signup-form input:focus-visible { outline-offset: 0; }
-.signup-form .button { flex: none; min-height: 44px; padding-inline: 14px; font-size: 12px; gap: 9px; } .signup-form .button svg { width: 17px; }
-.signup-note { font-size: 10px; margin-top: 11px; color: #a7bdc9; }
-.signup-note button { color: inherit; font-size: inherit; padding: 0; margin-left: 5px; background: none; text-decoration: underline; text-underline-offset: 3px; }
-.signup-success { display: flex; align-items: center; gap: 14px; padding: 18px; border: 1px solid #30d8b763; border-radius: 7px; background: #30d8b70b; color: #d1fff4; }
-.signup-success > svg { color: var(--accent); flex: none; } .signup-success strong { font-size: 15px; } .signup-success p { font-size: 12px; margin-top: 3px; }
-.form-error { color: #ffbdab; font-size: 12px; margin-top: 10px; }
 .hero-condition { color: #8faab9; font-size: 10px; line-height: 1.6; max-width: 410px; margin-top: 19px; }
 .hero-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 34px; padding-block: 23px; border-top: 1px solid #ffffff1f; color: #c0d4dc; font-size: 11px; position: relative; }
 .hero-bottom a { display: flex; align-items: center; gap: 9px; } .hero-bottom a:hover { color: #fff; } .hero-bottom a:first-child svg { width: 16px; color: var(--accent); } .hero-bottom a:last-child { margin-left: auto; }
@@ -135,8 +126,7 @@ summary { cursor: pointer; list-style: none; } summary::-webkit-details-marker {
 .contact-note { margin-top: 28px; font-size: 12px; color: var(--muted); } .contact-note a { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); margin-top: 10px; } .contact-note a svg { width: 15px; }
 .final-cta { background: var(--navy); color: #fff; padding: 43px 0; } .final-cta-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 45px; align-items: center; }
 .final-cta .launch-status { color: #b6d6d7; margin-bottom: 22px; } .final-cta h2 { font-size: clamp(37px,3.7vw,52px); }
-.final-cta-grid > div > p:last-child { max-width: 360px; color: #a8c1cd; font-size: 13px; margin-top: 24px; } .final-signup { min-width: 0; }
-.final-cta-grid > .final-signup > .final-disclaimer { font-size: 10px; max-width: 410px; margin-top: 23px; color: #93afbd; }
+.final-cta-grid > div > p:last-child { max-width: 360px; color: #a8c1cd; font-size: 13px; margin-top: 24px; } .final-campaign { min-width: 0; }
 .footer { background: #061925; color: #fff; padding: 0 0 12px; } .footer-top { display: flex; justify-content: space-between; align-items: start; gap: 30px; }
 .footer-top .wordmark { font-size: 20px; } .footer-top p { font-size: 11px; color: #94aebc; margin-top: 19px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 25px; font-size: 11px; color: #aec1cc; } .footer-links button { padding: 0; background: transparent; font-size: inherit; color: inherit; } .footer-links a:hover,.footer-links button:hover { color: #fff; }
@@ -150,7 +140,7 @@ summary { cursor: pointer; list-style: none; } summary::-webkit-details-marker {
 @media (min-width: 1600px) { .hero-grid { padding-top: 88px; padding-bottom: 80px; } }
 @media (max-width: 1100px) {
   .container { width: calc(100% - 64px); } .hero-grid { gap: 0 36px; } .hero h1 { font-size: 60px; } .hero-description { font-size: 15px; } .product-frame > img { height: 415px; }
-  .hero-product figcaption { flex-direction: column; gap: 2px; } .signup-form .button { padding-inline: 10px; font-size: 11px; } .signup-form .button svg { display: none; }
+  .hero-product figcaption { flex-direction: column; gap: 2px; }
   .section-heading { gap: 55px; }
   .installation-grid { gap: 35px; } .film-grid { gap: 50px; } .story-feature { gap: 45px; } .evidence-grid { gap: 50px; } .final-cta-grid { gap: 50px; }
   .header nav { gap: 20px; } .header-inner { gap: 20px; } .spec-sheet { padding: 25px; }
@@ -159,7 +149,7 @@ summary { cursor: pointer; list-style: none; } summary::-webkit-details-marker {
   .header nav { display: none; } .header-inner { height: 70px; } .section { padding: 64px 0; } .hero-grid { padding-top: 42px; padding-bottom: 38px; column-gap: 28px; }
   .hero h1 { font-size: 50px; } .hero-description { font-size: 14px; } .hero-action { grid-column: 1 / 3; grid-row: 2; margin-top: 28px; max-width: 520px; } .hero-product { grid-row: 1; }
   .product-frame > img { height: 285px; } .product-frame-detail { font-size: 17px; bottom: 17px; left: 16px; } .product-frame-label { left: 14px; top: 14px; font-size: 9px; }
-  .hero-price { margin-bottom: 12px; } .hero-condition { margin-top: 13px; } .signup-form .button svg { display: block; } .hero-bottom { gap: 24px; font-size: 10px; } .hero-bottom a:last-child { display: none; }
+  .hero-price { margin-bottom: 12px; } .hero-condition { margin-top: 13px; } .hero-bottom { gap: 24px; font-size: 10px; } .hero-bottom a:last-child { display: none; }
   .section-heading { gap: 35px; } .section-heading > p { font-size: 14px; } .installation-grid { grid-template-columns: 1fr; gap: 16px; } .signal-diagram { max-width: 660px; width: 100%; margin-inline: auto; }
   .installation-steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; } .installation-step { display: block; padding: 15px 0; } .step-number { margin-bottom: 17px; }
   .installation-step strong { font-size: 19px; } .step-description { font-size: 12px; } .installation-steps > .small-print { grid-column: 1 / 4; margin-top: 0; }
@@ -167,7 +157,7 @@ summary { cursor: pointer; list-style: none; } summary::-webkit-details-marker {
   .story-feature { grid-template-columns: 1.1fr 1fr; gap: 30px; } .story-feature > img { height: 360px; } .story-feature h3 { font-size: 25px; } .story-pair { gap: 25px; } .story-pair img { height: 240px; } .story-pair h3 { font-size: 23px; }
   .evidence-grid { gap: 30px; } .spec-sheet { padding: 21px; } .spec-sheet dl > div { gap: 15px; grid-template-columns: 1fr; padding: 14px 0; } .spec-sheet-heading { display: block; } .spec-sheet-heading span:last-child { display: block; margin-top: 5px; }
   .roadmap li { padding-right: 21px; } .roadmap h3 { font-size: 19px; } .faq-grid { gap: 35px; grid-template-columns: .65fr 1.35fr; }
-  .final-cta-grid { grid-template-columns: 1fr; gap: 37px; } .final-signup { max-width: 550px; } .final-cta-grid > div > p:last-child { max-width: none; }
+  .final-cta-grid { grid-template-columns: 1fr; gap: 37px; } .final-campaign { max-width: 550px; } .final-cta-grid > div > p:last-child { max-width: none; }
   .footer-links { max-width: 300px; gap: 16px 25px; justify-content: end; } .journal-chapter { gap: 25px; }
 }
 @media (max-width: 600px) {
@@ -181,7 +171,6 @@ summary { cursor: pointer; list-style: none; } summary::-webkit-details-marker {
   .product-frame-label { font-size: 9px; padding: 6px 9px; top: 12px; left: 12px; } .product-frame-detail { font-size: 18px; left: 15px; bottom: 16px; }
   .hero-product figcaption { flex-direction: row; flex-wrap: wrap; gap: 3px 10px; padding-top: 10px; font-size: 9px; }
   .hero-action { margin-top: 22px; width: 100%; } .hero-price { gap: 10px; font-size: 10px; margin-bottom: 12px; } .hero-price strong { font-size: 27px; } .hero-condition { font-size: 9px; max-width: 360px; }
-  .signup-form { gap: 3px; padding: 4px; } .signup-form input { font-size: 16px; padding: 8px; } .signup-form .button { font-size: 11px; padding: 10px; min-height: 43px; } .signup-form .button svg { display: none; } .signup-note { font-size: 10px; }
   .hero-bottom { padding-block: 18px; gap: 9px 20px; font-size: 9px; } .hero-bottom span:last-of-type { display: none; }
   .desktop-break { display: none; }
   .section-heading { display: block; margin-bottom: 31px; } .section-heading > p { margin-top: 22px; font-size: 14px; } .eyebrow { font-size: 11px; margin-bottom: 17px; }
@@ -202,7 +191,6 @@ summary { cursor: pointer; list-style: none; } summary::-webkit-details-marker {
   .campaign-note { display: block; margin-top: 28px; font-size: 10px; } .campaign-note > p + p { margin-top: 14px; }
   .faq-grid { display: block; } .faq-list { margin-top: 30px; } .faq-list summary { font-size: 13px; padding-block: 20px; gap: 16px; } .faq-list details > p { font-size: 12px; padding-right: 5px; }
   .final-cta { padding: 28px 0; } .final-cta h2 { font-size: 37px; } .final-cta-grid { gap: 18px; } .final-cta-grid > div > p:last-child { font-size: 12px; margin-top: 19px; }
-  .final-cta-grid > .final-signup > .final-disclaimer { font-size: 9px; }
   .footer { padding: 0 0 12px; } .footer-top { display: block; } .footer-links { max-width: none; justify-content: start; margin-top: 27px; gap: 18px 22px; font-size: 10px; }
   .footer-bottom { margin-top: 0; padding-top: 11px; font-size: 8px; gap: 8px; flex-direction: column; } .privacy-content { padding: 34px 24px; } .privacy-content h2 { font-size: 29px; }
 }
